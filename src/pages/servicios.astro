@@ -1,0 +1,121 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const servicios = [
+  {
+    n: 'I',
+    eyebrow: 'Obra nueva',
+    t: 'Arquitectura residencial',
+    d: 'Casas, villas y residencias diseñadas desde la planta hasta el último herraje. Trabajamos a partir de una conversación honesta sobre cómo desea habitarse cada espacio, qué luz se busca, qué memoria del lugar conservar.',
+    proceso: ['Lectura del terreno y la luz', 'Anteproyecto en planta y maqueta', 'Desarrollo de detalles constructivos', 'Dirección de obra semanal'],
+    foot: 'Materiales firma · piedra Cajamarca, encina, hierro forjado en Lurín, mármol travertino.',
+    tag: 'Villa',
+    ph: 'ph',
+  },
+  {
+    n: 'II',
+    eyebrow: 'Memoria y oficio',
+    t: 'Restauración refinada',
+    d: 'Devolver dignidad a casonas, haciendas y edificios patrimoniales. No congelamos el pasado: lo conversamos con el presente para que la casa siga siendo habitada con belleza.',
+    proceso: ['Estudio histórico y diagnóstico', 'Catálogo de elementos a conservar', 'Restitución artesanal por especialidad', 'Adecuación funcional contemporánea'],
+    foot: 'Colaboradores · maestros yeseros, ebanistas de Cusco, herreros de Lurín, restauradores de pintura mural.',
+    tag: 'Restauración',
+    ph: 'ph terra',
+  },
+  {
+    n: 'III',
+    eyebrow: 'Atmósferas',
+    t: 'Interiorismo de autor',
+    d: 'Pensar el interior como una composición: textura, color, sombra, luz. Cada pieza —desde el rodapié hasta una lámpara colgante— responde a una intención, nunca al catálogo.',
+    proceso: ['Paleta y dirección de atmósfera', 'Selección de piezas y antigüedades', 'Encargo de mobiliario a medida', 'Curaduría final y montaje'],
+    foot: 'Piezas firma · textiles toscanos, alfombras anudadas a mano, lámparas de latón patinado.',
+    tag: 'Interior',
+    ph: 'ph brass',
+  },
+  {
+    n: 'IV',
+    eyebrow: 'Paisaje',
+    t: 'Jardinería arquitectónica',
+    d: 'Patios, jardines y huertos pensados como prolongación de la casa. Sembramos con criterio botánico, pero también con criterio escenográfico: cómo se verán dentro de diez años.',
+    proceso: ['Trazado y geometría del jardín', 'Selección de especies adaptadas', 'Solados, fuentes y muros bajos', 'Plan de mantenimiento estacional'],
+    foot: 'Especies firma · olivos, lavanda, ciprés mediterráneo, romero, granadas.',
+    tag: 'Jardín',
+    ph: 'ph ivory',
+  },
+  {
+    n: 'V',
+    eyebrow: 'A medida',
+    t: 'Mobiliario a medida',
+    d: 'Mesas largas, bibliotecas empotradas, camas con dosel, aparadores. Diseñamos y producimos piezas pensadas para un espacio concreto, en colaboración con un puñado de talleres de confianza.',
+    proceso: ['Diseño en planta y alzado', 'Selección de madera y herrajes', 'Producción en taller artesano', 'Instalación y patinado final'],
+    foot: 'Maderas firma · encina maciza, nogal peruano, olivo. Herrajes en latón natural.',
+    tag: 'Mobiliario',
+    ph: 'ph',
+  },
+  {
+    n: 'VI',
+    eyebrow: 'Materia',
+    t: 'Curaduría de materiales',
+    d: 'Acompañamos a clientes y otros estudios en la selección de piedras, maderas, telas y herrajes. Visitamos canteras, talleres y depósitos para encontrar la pieza exacta que el proyecto pide.',
+    proceso: ['Brief de materiales requeridos', 'Visita a canteras y talleres', 'Muestrario físico al cliente', 'Logística y entrega a obra'],
+    foot: 'Aliados · canteras en Cajamarca y Junín, marmolerías italianas, talleres textiles en Provenza.',
+    tag: 'Curaduría',
+    ph: 'ph terra',
+  },
+];
+---
+<Layout title="Servicios · Domus Atelier" description="Arquitectura residencial, restauración refinada, interiorismo, jardinería arquitectónica, mobiliario a medida y curaduría de materiales.">
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Catálogo del atelier</span>
+      <h1 style="margin-top:1.2rem;max-width:22ch">Seis oficios que <span class="italic">conversan</span> entre sí.</h1>
+      <p class="lead mt-2">Trabajamos como un atelier integral: cada servicio puede contratarse por separado, pero la mayoría de nuestras obras nacen del cruce de varios de ellos. A continuación, una descripción honesta de cada uno.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      {servicios.map(s => (
+        <article style="padding:3.5rem 0;border-top:1px solid var(--hairline)">
+          <div style="display:grid;grid-template-columns:1fr 1.1fr;gap:3rem;align-items:center" class="serv-grid">
+            <div>
+              <div class="ph {s.ph}">
+                <span class="ph-tag">{s.tag}</span>
+                <span class="ph-label">Capítulo {s.n}</span>
+              </div>
+            </div>
+            <div>
+              <span class="eyebrow brass">{s.eyebrow} — Capítulo {s.n}</span>
+              <h2 style="margin-top:.8rem">{s.t}</h2>
+              <p style="color:var(--botanic-deep);font-size:1.05rem;line-height:1.75">{s.d}</p>
+              <div class="mt-2">
+                <span class="eyebrow" style="display:block;margin-bottom:.7rem">El proceso</span>
+                <ol style="padding:0;margin:0;list-style:none;display:flex;flex-direction:column;gap:.55rem">
+                  {s.proceso.map((p,i) => (
+                    <li style="display:flex;gap:.9rem;align-items:baseline;font-size:.95rem">
+                      <span class="italic" style="color:var(--brass);font-size:1rem">— {String(i+1).padStart(2,'0')}</span>
+                      <span>{p}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+              <p style="margin-top:1.5rem;padding-top:1.2rem;border-top:1px solid var(--hairline);font-family:'DM Serif Text',serif;font-style:italic;color:var(--botanic);font-size:.98rem">{s.foot}</p>
+            </div>
+          </div>
+        </article>
+      ))}
+      <style>
+        @media (max-width:880px){.serv-grid{grid-template-columns:1fr !important;gap:1.5rem !important}}
+      </style>
+    </div>
+  </section>
+
+  <section style="background:var(--cream)" class="tight">
+    <div class="wrap center">
+      <span class="eyebrow">¿Tiene un proyecto en mente?</span>
+      <h2 style="margin-top:.8rem">Conversémoslo <span class="italic">con calma</span>.</h2>
+      <p class="lead" style="margin:.8rem auto 1.6rem">El primer encuentro en el atelier es siempre sin compromiso. Llevamos cuaderno, lápiz y muestras de algunos materiales.</p>
+      <a class="btn" href="/contacto">Solicitar primera cita</a>
+    </div>
+  </section>
+</Layout>

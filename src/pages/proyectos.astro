@@ -1,0 +1,60 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const obras = [
+  { t:'Villa Pizarro', loc:'Pachacámac, Lima', anio:'2024', m2:'820 m²', tipo:'Obra nueva', mats:'Piedra Cajamarca · encina maciza · latón envejecido', d:'Residencia familiar inspirada en las villas toscanas, con patio central, galería de columnas y huerto de olivos. La luz fue el primer plano del proyecto.', ph:'ph' },
+  { t:'Maison Barranco', loc:'Barranco, Lima', anio:'2023', m2:'410 m²', tipo:'Restauración', mats:'Yesería original · mármol travertino · roble francés', d:'Restauración integral de una casona republicana, devolviendo la dignidad a sus molduras, pisos y carpintería original, con una cocina contemporánea integrada con respeto.', ph:'ph terra' },
+  { t:'Casino San Isidro Restaurado', loc:'San Isidro, Lima', anio:'2022', m2:'1 240 m²', tipo:'Patrimonio', mats:'Mármol verde de Junín · latón pulido · seda damasquinada', d:'Intervención sobre el edificio del antiguo casino de socios, recuperando salones, escalera principal y vitrales, con nuevas funciones culturales discretamente integradas.', ph:'ph brass' },
+  { t:'Residencia Los Olivos del Sur', loc:'Cieneguilla, Lima', anio:'2024', m2:'960 m²', tipo:'Obra nueva', mats:'Adobe estabilizado · madera de eucalipto · piedra de río', d:'Casa de campo extendida sobre tres niveles aterrazados, con olivar maduro como prolongación natural del salón principal. Verandas, fuentes bajas y una capilla familiar.', ph:'ph ivory' },
+  { t:'Maison du Bosque', loc:'La Planicie, La Molina', anio:'2023', m2:'560 m²', tipo:'Obra nueva', mats:'Travertino romano · encina · hierro forjado', d:'Inspirada en una hôtel particulier francés del s. XIX. Mansarda, biblioteca de doble altura, jardín a la francesa estructurado con boj y lavanda.', ph:'ph' },
+  { t:'Casa Olivar de Surco', loc:'Surco, Lima', anio:'2022', m2:'380 m²', tipo:'Remodelación', mats:'Madera de olivo · cal natural · cobre patinado', d:'Reinterpretación de una casa de los años setenta como villa mediterránea: revoques de cal, persianas de madera, patio interior con limonero y banco de piedra.', ph:'ph terra' },
+  { t:'Residencia Berlín 670', loc:'Miraflores, Lima', anio:'2021', m2:'290 m²', tipo:'Interiorismo', mats:'Nogal peruano · alabastro · seda jacquard', d:'Interiorismo integral de un apartamento clásico frente al malecón. Biblioteca empotrada, salón con boiserie restaurado y dormitorio principal con dosel en lino antiguo.', ph:'ph brass' },
+  { t:'Hacienda Santa Beatriz', loc:'Cañete', anio:'2025', m2:'2 100 m²', tipo:'Restauración', mats:'Caoba virgen · piedra volcánica · azulejo sevillano', d:'Restauración de hacienda azucarera del s. XIX, recuperando casa principal, capilla y patio andaluz, para nuevo uso como residencia familiar extendida.', ph:'ph ivory' },
+];
+---
+<Layout title="Proyectos · Domus Atelier" description="Una selección de obras del atelier: villas, casonas restauradas, residencias y mansiones interiormente compuestas en Lima y el Perú.">
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Obras seleccionadas</span>
+      <h1 style="margin-top:1.2rem;max-width:24ch">Ocho conversaciones <span class="italic">con un lugar</span>.</h1>
+      <p class="lead mt-2">Cada proyecto es una respuesta singular a un cliente, un terreno y una época. Estos son algunos de los que estamos en condiciones de mostrar; otros permanecen en discreción a pedido de quienes los habitan.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="grid grid-2" style="gap:2.5rem">
+        {obras.map((o,i) => (
+          <article style="display:flex;flex-direction:column;gap:1.2rem">
+            <div class="ph {o.ph}">
+              <span class="ph-tag">{o.tipo}</span>
+              <span class="ph-label">{o.t}</span>
+            </div>
+            <div>
+              <span class="eyebrow brass">Obra № {String(i+1).padStart(2,'0')}</span>
+              <h3 style="margin-top:.6rem;font-size:1.5rem">{o.t}</h3>
+              <div class="meta-row">
+                <span><b>Lugar</b> {o.loc}</span>
+                <span><b>Año</b> {o.anio}</span>
+                <span><b>Sup.</b> {o.m2}</span>
+              </div>
+              <p style="margin-top:1rem;color:var(--body)">{o.d}</p>
+              <p style="margin-top:.8rem;font-family:'DM Serif Text',serif;font-style:italic;color:var(--botanic);font-size:.96rem">Materiales destacados — {o.mats}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--cream)" class="tight">
+    <div class="wrap">
+      <div class="frame center" style="max-width:760px;margin:0 auto">
+        <span class="eyebrow">Obras en discreción</span>
+        <h2 style="margin-top:.6rem">Buena parte del trabajo del atelier <span class="italic">no se publica</span>.</h2>
+        <p class="lead" style="margin:.6rem auto 1.4rem">Sobre proyectos privados podemos conversar con detalle en una visita al atelier, donde guardamos archivo fotográfico y muestras de obra.</p>
+        <a class="btn" href="/contacto">Agendar visita reservada</a>
+      </div>
+    </div>
+  </section>
+</Layout>

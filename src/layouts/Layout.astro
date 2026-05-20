@@ -1,0 +1,414 @@
+---
+export interface Props {
+  title?: string;
+  description?: string;
+}
+const { title = 'Domus Atelier — Arquitectura di autore en Lima', description = 'Atelier europeo de arquitectura, restauración y remodelación refinada. Materiales nobles, oficio, permanencia. Planes de pago a crédito.' } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (p: string) => (p === '/' ? path === '/' : path.startsWith(p));
+const waMsg = encodeURIComponent('Buen día. Me gustaría conversar sobre un proyecto con Domus Atelier.');
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=Manrope:wght@300;400;500;600&display=swap" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <style is:global>
+      :root{
+        --ivory:#f4ecdc;
+        --cream:#ebe1cb;
+        --paper:#faf4e6;
+        --ink:#1f2a24;
+        --botanic:#1f3d2b;
+        --botanic-deep:#2d3a30;
+        --body:#4a534d;
+        --muted:#7d8480;
+        --brass:#c19a5b;
+        --brass-soft:#d8b985;
+        --terra:#b0735c;
+        --stone:#a8a297;
+        --hairline:rgba(31,61,43,.18);
+        --shadow:0 14px 38px -22px rgba(31,42,36,.28), 0 2px 6px -2px rgba(31,42,36,.10);
+        --shadow-soft:0 8px 24px -16px rgba(31,42,36,.18);
+      }
+      *,*::before,*::after{box-sizing:border-box}
+      html,body{margin:0;padding:0}
+      body{
+        font-family:'Manrope',system-ui,sans-serif;
+        font-weight:400;
+        color:var(--body);
+        background:var(--ivory);
+        line-height:1.7;
+        -webkit-font-smoothing:antialiased;
+        text-rendering:optimizeLegibility;
+      }
+      a{color:inherit;text-decoration:none}
+      img{max-width:100%;display:block}
+      h1,h2,h3,h4{font-family:'DM Serif Text',Georgia,serif;font-weight:400;color:var(--ink);letter-spacing:-.005em;margin:0 0 .5rem;line-height:1.15}
+      h1{font-size:clamp(2.4rem,5vw,4rem)}
+      h2{font-size:clamp(1.8rem,3.4vw,2.7rem)}
+      h3{font-size:1.35rem}
+      p{margin:0 0 1rem}
+      .wrap{max-width:1180px;margin:0 auto;padding:0 1.5rem}
+      .eyebrow{
+        font-family:'Manrope',sans-serif;
+        font-size:.72rem;
+        font-weight:500;
+        text-transform:uppercase;
+        letter-spacing:.32em;
+        color:var(--botanic);
+      }
+      .eyebrow.brass{color:var(--brass)}
+      .italic{font-family:'DM Serif Text',serif;font-style:italic}
+      .lead{font-size:1.12rem;color:var(--botanic-deep);max-width:60ch}
+      .rule{
+        display:flex;align-items:center;gap:1rem;color:var(--brass);
+        margin:1.5rem 0;
+      }
+      .rule::before,.rule::after{content:'';flex:1;height:1px;background:var(--hairline)}
+      .rule span{font-family:'DM Serif Text',serif;font-style:italic;font-size:1.1rem;color:var(--botanic)}
+
+      /* NAV */
+      .nav{
+        position:sticky;top:0;z-index:50;
+        background:rgba(244,236,220,.94);
+        backdrop-filter:blur(8px);
+        border-bottom:1px solid var(--hairline);
+      }
+      .nav-inner{
+        display:flex;align-items:center;justify-content:space-between;
+        padding:1.1rem 1.5rem;max-width:1180px;margin:0 auto;
+      }
+      .brand{display:flex;align-items:center;gap:.7rem}
+      .brand svg{width:30px;height:30px}
+      .brand-name{font-family:'DM Serif Text',serif;font-size:1.45rem;color:var(--ink);line-height:1}
+      .brand-sub{display:block;font-family:'Manrope',sans-serif;font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;color:var(--brass);margin-top:.18rem}
+      .nav-links{display:flex;gap:1.85rem;align-items:center}
+      .nav-links a{
+        position:relative;font-size:.74rem;font-weight:500;
+        letter-spacing:.24em;text-transform:uppercase;
+        color:var(--botanic-deep);padding:.4rem 0;
+        transition:color .2s ease;
+      }
+      .nav-links a::after{
+        content:'';position:absolute;left:50%;right:50%;bottom:-2px;height:1px;
+        background:var(--brass);transition:left .25s ease,right .25s ease;
+      }
+      .nav-links a:hover{color:var(--ink)}
+      .nav-links a:hover::after,.nav-links a.active::after{left:0;right:0}
+      .nav-links a.active{color:var(--botanic)}
+      @media (max-width:780px){
+        .nav-links{display:none}
+      }
+
+      /* SECTION */
+      section{padding:5.5rem 0;position:relative}
+      section.tight{padding:3.5rem 0}
+      .section-head{margin-bottom:3rem;max-width:62ch}
+      .section-head .eyebrow{margin-bottom:.9rem;display:block}
+
+      /* CARD */
+      .card{
+        background:var(--paper);
+        border:1px solid var(--hairline);
+        padding:2rem;
+        position:relative;
+        transition:border-color .25s ease,transform .25s ease,box-shadow .25s ease;
+      }
+      .card::before{
+        content:'';position:absolute;inset:6px;border:1px solid transparent;pointer-events:none;
+        transition:border-color .25s ease;
+      }
+      .card:hover{border-color:var(--brass);box-shadow:var(--shadow-soft)}
+      .card:hover::before{border-color:rgba(193,154,91,.22)}
+
+      .grid{display:grid;gap:1.5rem}
+      .grid-2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+      .grid-3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+      .grid-4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+
+      /* BUTTONS */
+      .btn{
+        display:inline-flex;align-items:center;gap:.65rem;
+        padding:.95rem 1.7rem;font-family:'Manrope',sans-serif;
+        font-size:.74rem;font-weight:500;letter-spacing:.26em;text-transform:uppercase;
+        border:1px solid var(--botanic);
+        background:var(--botanic);color:var(--paper);
+        transition:all .25s ease;cursor:pointer;
+      }
+      .btn:hover{background:transparent;color:var(--botanic)}
+      .btn.ghost{background:transparent;color:var(--botanic);border-color:var(--botanic)}
+      .btn.ghost:hover{background:var(--botanic);color:var(--paper)}
+      .btn.brass{background:transparent;color:var(--ink);border:1px solid var(--brass)}
+      .btn.brass:hover{background:var(--brass);color:var(--ink)}
+
+      /* WHATSAPP FLOATING */
+      .wa-float{
+        position:fixed;right:1.6rem;bottom:1.6rem;z-index:60;
+        display:inline-flex;align-items:center;gap:.7rem;
+        background:#25d366;color:#0a3b1c;
+        border:2px solid var(--brass);
+        border-radius:999px;
+        padding:.85rem 1.3rem .85rem 1rem;
+        font-family:'Manrope',sans-serif;font-weight:600;font-size:.78rem;
+        letter-spacing:.12em;text-transform:uppercase;
+        box-shadow:0 18px 38px -16px rgba(31,42,36,.35),0 4px 10px -4px rgba(31,42,36,.18);
+        transition:transform .25s ease,box-shadow .25s ease;
+      }
+      .wa-float:hover{transform:translateY(-3px);box-shadow:0 22px 46px -16px rgba(31,42,36,.4)}
+      .wa-float svg{width:22px;height:22px}
+      .wa-float::after{
+        content:'';position:absolute;inset:-6px;border-radius:999px;border:1px solid rgba(193,154,91,.55);
+        animation:pulse 2.6s ease-out infinite;pointer-events:none;
+      }
+      @keyframes pulse{
+        0%{transform:scale(.95);opacity:.7}
+        70%{transform:scale(1.12);opacity:0}
+        100%{transform:scale(1.12);opacity:0}
+      }
+      @media (max-width:600px){
+        .wa-float span{display:none}
+        .wa-float{padding:.85rem}
+      }
+
+      /* FOOTER */
+      footer{
+        background:var(--cream);
+        border-top:1px solid var(--hairline);
+        padding:4.5rem 0 2rem;
+        margin-top:5rem;
+      }
+      footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2.5rem}
+      footer h4{font-size:.74rem;font-family:'Manrope',sans-serif;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--botanic);margin-bottom:1.2rem}
+      footer ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.55rem;font-size:.92rem}
+      footer ul a{color:var(--body);transition:color .2s}
+      footer ul a:hover{color:var(--botanic);font-style:italic}
+      footer .foot-brand p{font-family:'DM Serif Text',serif;font-style:italic;font-size:1rem;color:var(--botanic-deep);max-width:30ch;line-height:1.5}
+      .foot-bottom{
+        margin-top:3.5rem;padding-top:1.8rem;border-top:1px solid var(--hairline);
+        display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+        font-size:.78rem;color:var(--muted);font-family:'Manrope',sans-serif;letter-spacing:.04em;
+      }
+      .foot-bottom em{font-family:'DM Serif Text',serif;font-style:italic;color:var(--botanic);font-size:.85rem}
+
+      /* HERO */
+      .hero{
+        position:relative;
+        padding:6rem 0 5rem;
+        background:
+          radial-gradient(900px 500px at 88% -10%, rgba(193,154,91,.18), transparent 65%),
+          radial-gradient(700px 400px at 0% 100%, rgba(31,61,43,.10), transparent 60%),
+          linear-gradient(180deg,var(--paper) 0%, var(--ivory) 100%);
+        border-bottom:1px solid var(--hairline);
+        overflow:hidden;
+      }
+      .hero-ornament{position:absolute;opacity:.18;pointer-events:none}
+
+      /* DROP CAP */
+      .dropcap::first-letter{
+        font-family:'DM Serif Text',serif;font-style:italic;
+        font-size:4.5rem;float:left;line-height:.85;
+        padding:.4rem .6rem 0 0;color:var(--botanic);
+      }
+
+      /* FRAME (línea doble sutil) */
+      .frame{
+        border:1px solid var(--hairline);position:relative;padding:2.4rem;
+      }
+      .frame::before{
+        content:'';position:absolute;inset:8px;border:1px solid var(--hairline);pointer-events:none;
+      }
+
+      /* TABLE */
+      table{width:100%;border-collapse:collapse;font-family:'Manrope',sans-serif;font-size:.92rem}
+      th,td{padding:1rem 1.1rem;text-align:left;border-bottom:1px solid var(--hairline)}
+      th{font-weight:500;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--botanic);background:var(--paper)}
+      tbody tr:hover{background:rgba(193,154,91,.06)}
+
+      /* DETAILS / FAQ */
+      details{
+        border-bottom:1px solid var(--hairline);
+        padding:1.3rem 0;
+      }
+      details summary{
+        cursor:pointer;font-family:'DM Serif Text',serif;font-size:1.18rem;
+        color:var(--ink);list-style:none;position:relative;padding-right:2rem;
+      }
+      details summary::-webkit-details-marker{display:none}
+      details summary::after{
+        content:'+';position:absolute;right:0;top:0;color:var(--brass);font-size:1.4rem;font-family:'Manrope',sans-serif;
+        transition:transform .2s ease;
+      }
+      details[open] summary::after{content:'—';font-size:1rem;top:.35rem}
+      details p{margin:1rem 0 0;color:var(--body);max-width:70ch}
+
+      /* PLACEHOLDER ART */
+      .ph{
+        aspect-ratio:4/3;width:100%;
+        background:
+          linear-gradient(135deg,rgba(31,61,43,.78),rgba(45,58,48,.62)),
+          radial-gradient(circle at 30% 30%, rgba(193,154,91,.5), transparent 55%),
+          linear-gradient(180deg,#2d3a30,#1f3d2b);
+        position:relative;overflow:hidden;color:var(--paper);
+      }
+      .ph.terra{
+        background:
+          linear-gradient(135deg,rgba(176,115,92,.7),rgba(31,42,36,.55)),
+          radial-gradient(circle at 70% 20%, rgba(244,236,220,.4), transparent 55%);
+      }
+      .ph.brass{
+        background:
+          linear-gradient(135deg,rgba(193,154,91,.65),rgba(31,61,43,.7)),
+          radial-gradient(circle at 30% 80%, rgba(244,236,220,.4), transparent 50%);
+      }
+      .ph.ivory{
+        background:
+          linear-gradient(135deg,rgba(235,225,203,.95),rgba(244,236,220,.95)),
+          radial-gradient(circle at 70% 70%, rgba(193,154,91,.3), transparent 55%);
+        color:var(--botanic);
+      }
+      .ph-label{position:absolute;left:1.2rem;bottom:1rem;font-family:'DM Serif Text',serif;font-style:italic;font-size:1.05rem;letter-spacing:.02em}
+      .ph-tag{position:absolute;right:1.2rem;top:1rem;font-family:'Manrope',sans-serif;font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;opacity:.85}
+
+      /* CHAPTER (servicios teaser) */
+      .chapter{
+        display:grid;grid-template-columns:120px 1fr;gap:2rem;align-items:start;
+        padding:2.4rem 0;border-top:1px solid var(--hairline);
+      }
+      .chapter:last-child{border-bottom:1px solid var(--hairline)}
+      .chapter-no{font-family:'DM Serif Text',serif;font-style:italic;font-size:3rem;color:var(--brass);line-height:1}
+      .chapter h3{font-size:1.6rem;margin-bottom:.7rem}
+      .chapter p{color:var(--body);max-width:60ch}
+      .chapter .more{display:inline-block;margin-top:.8rem;font-family:'DM Serif Text',serif;font-style:italic;color:var(--botanic);border-bottom:1px solid var(--brass);padding-bottom:2px}
+      @media (max-width:640px){
+        .chapter{grid-template-columns:1fr;gap:.8rem}
+        .chapter-no{font-size:2.2rem}
+      }
+
+      /* META row */
+      .meta-row{display:flex;flex-wrap:wrap;gap:1.4rem;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:.6rem}
+      .meta-row span{display:inline-flex;gap:.4rem;align-items:center}
+      .meta-row b{color:var(--botanic);font-weight:500}
+
+      /* STAT */
+      .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--hairline);border:1px solid var(--hairline)}
+      .stat{background:var(--paper);padding:2rem 1.4rem;text-align:left}
+      .stat-num{font-family:'DM Serif Text',serif;font-style:italic;font-size:2.6rem;color:var(--botanic);line-height:1}
+      .stat-label{font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);margin-top:.6rem}
+
+      /* QUOTE */
+      .quote{
+        background:var(--paper);
+        border-left:2px solid var(--brass);
+        padding:2.6rem 2.8rem;position:relative;
+        max-width:780px;margin:0 auto;
+      }
+      .quote p{font-family:'DM Serif Text',serif;font-style:italic;font-size:1.4rem;line-height:1.45;color:var(--ink);margin-bottom:1.4rem}
+      .quote-by{font-family:'Manrope',sans-serif;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
+      .quote-by b{color:var(--botanic);font-weight:500}
+
+      /* FORM */
+      form.contact{display:grid;gap:1.2rem;background:var(--paper);padding:2.5rem;border:1px solid var(--hairline);position:relative}
+      form.contact::before{content:'';position:absolute;inset:7px;border:1px solid var(--hairline);pointer-events:none}
+      form.contact label{display:flex;flex-direction:column;gap:.4rem;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--botanic);font-weight:500}
+      form.contact input,form.contact textarea,form.contact select{
+        font-family:'Manrope',sans-serif;font-size:.95rem;
+        padding:.85rem 1rem;background:transparent;
+        border:none;border-bottom:1px solid var(--hairline);
+        color:var(--ink);outline:none;transition:border-color .2s ease;
+      }
+      form.contact input:focus,form.contact textarea:focus,form.contact select:focus{border-bottom-color:var(--brass)}
+      form.contact textarea{min-height:130px;resize:vertical}
+      form.contact .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem}
+
+      /* utility */
+      .mt-1{margin-top:1rem}.mt-2{margin-top:2rem}.mt-3{margin-top:3rem}
+      .mb-1{margin-bottom:1rem}.mb-2{margin-bottom:2rem}
+      .center{text-align:center}
+      .pill{display:inline-block;padding:.32rem .8rem;border:1px solid var(--hairline);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--botanic);background:var(--paper)}
+      .pill.brass{border-color:rgba(193,154,91,.55);color:var(--brass)}
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="nav-inner">
+        <a href="/" class="brand" aria-label="Domus Atelier inicio">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M10 46 L32 16 L54 46 Z" fill="none" stroke="#1f3d2b" stroke-width="1.8"/>
+            <path d="M20 46 L20 30 L44 30 L44 46" fill="none" stroke="#c19a5b" stroke-width="1.2"/>
+            <circle cx="32" cy="38" r="1.6" fill="#c19a5b"/>
+          </svg>
+          <span>
+            <span class="brand-name">Domus Atelier</span>
+            <span class="brand-sub">Arquitettura · Lima</span>
+          </span>
+        </a>
+        <nav class="nav-links" aria-label="Principal">
+          <a href="/" class={isActive('/') ? 'active' : ''}>Hogar</a>
+          <a href="/servicios" class={isActive('/servicios') ? 'active' : ''}>Servicios</a>
+          <a href="/proyectos" class={isActive('/proyectos') ? 'active' : ''}>Proyectos</a>
+          <a href="/financiamiento" class={isActive('/financiamiento') ? 'active' : ''}>Financiamiento</a>
+          <a href="/contacto" class={isActive('/contacto') ? 'active' : ''}>Contacto</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <a class="wa-float" href={`https://wa.me/51999888777?text=${waMsg}`} target="_blank" rel="noopener noreferrer" aria-label="Conversar por WhatsApp">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.84 11.84 0 0 0 12.05 0C5.5 0 .2 5.3.2 11.84c0 2.09.55 4.13 1.6 5.93L0 24l6.4-1.66a11.86 11.86 0 0 0 5.65 1.43h.01c6.54 0 11.84-5.3 11.84-11.84 0-3.16-1.23-6.13-3.38-8.45zM12.06 21.6h-.01a9.78 9.78 0 0 1-4.99-1.37l-.36-.21-3.79.98 1.01-3.7-.23-.38a9.81 9.81 0 0 1-1.5-5.18c0-5.42 4.42-9.83 9.86-9.83 2.63 0 5.1 1.03 6.96 2.89a9.74 9.74 0 0 1 2.88 6.96c0 5.42-4.42 9.84-9.83 9.84zm5.4-7.36c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15s-.77.96-.94 1.16c-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.21-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.75-.71 2-1.4.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+      <span>WhatsApp</span>
+    </a>
+
+    <footer>
+      <div class="wrap">
+        <div class="cols">
+          <div class="foot-brand">
+            <h4>Atelier</h4>
+            <p>Un oficio sereno. Casas pensadas para durar más que la temporada que las vio nacer.</p>
+          </div>
+          <div>
+            <h4>Servicios</h4>
+            <ul>
+              <li><a href="/servicios">Arquitectura residencial</a></li>
+              <li><a href="/servicios">Restauración refinada</a></li>
+              <li><a href="/servicios">Interiorismo de autor</a></li>
+              <li><a href="/servicios">Mobiliario a medida</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Proyectos</h4>
+            <ul>
+              <li><a href="/proyectos">Villa Pizarro · Pachacámac</a></li>
+              <li><a href="/proyectos">Maison Barranco</a></li>
+              <li><a href="/proyectos">Casino San Isidro</a></li>
+              <li><a href="/proyectos">Residencia Los Olivos</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Contacto</h4>
+            <ul>
+              <li>Calle Berlín 670, Miraflores</li>
+              <li>Lima, Perú</li>
+              <li><a href="mailto:atelier@domusatelier.pe">atelier@domusatelier.pe</a></li>
+              <li><a href="tel:+5114227890">(01) 422 7890</a></li>
+              <li><a href={`https://wa.me/51999888777?text=${waMsg}`} target="_blank" rel="noopener noreferrer">WhatsApp · +51 999 888 777</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="foot-bottom">
+          <span>© 2026 Domus Atelier · Arquitectura di autore · Lima, Perú</span>
+          <em>Visitas únicamente con cita previa</em>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

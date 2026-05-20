@@ -1,0 +1,159 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const valores = [
+  { t: 'Materiales nobles', d: 'Piedra, madera maciza, latón. Materiales que respiran y se vuelven más bellos con los años.' },
+  { t: 'Detalle', d: 'Una junta resuelta. Una sombra estudiada. El oficio reside en lo que casi no se ve.' },
+  { t: 'Permanencia', d: 'Diseñamos para que una casa atraviese generaciones, no temporadas editoriales.' },
+  { t: 'Discreción', d: 'Cada proyecto es una conversación privada entre cliente, lugar y atelier.' },
+];
+
+const capitulos = [
+  { n: 'I', t: 'Arquitectura residencial', d: 'Casas de campo, villas urbanas y residencias diseñadas desde el oficio: planta, luz, materia.' },
+  { n: 'II', t: 'Restauración refinada', d: 'Devolver dignidad a casonas, haciendas y edificios con memoria, sin congelarlos en el pasado.' },
+  { n: 'III', t: 'Interiorismo de autor', d: 'Atmósferas donde cada moldura, cada textil y cada lámpara responden a una intención.' },
+];
+---
+<Layout title="Domus Atelier — La arquitectura como oficio" description="Atelier europeo de arquitectura y remodelación refinada en Lima. Materiales nobles, permanencia, oficio. Planes de pago a crédito.">
+  <section class="hero">
+    <svg class="hero-ornament" style="top:60px;right:60px;width:140px;height:140px" viewBox="0 0 100 100" aria-hidden="true">
+      <g stroke="#1f3d2b" stroke-width="1" fill="none">
+        <circle cx="50" cy="50" r="40"/>
+        <path d="M50 10 Q60 30 50 50 Q40 30 50 10 Z"/>
+        <path d="M50 50 Q70 60 90 50"/>
+        <path d="M50 50 Q30 60 10 50"/>
+        <path d="M50 50 Q60 70 50 90"/>
+      </g>
+    </svg>
+    <div class="wrap" style="position:relative">
+      <span class="eyebrow">Atelier di Architettura · Lima</span>
+      <h1 style="margin-top:1.4rem;max-width:18ch"><span class="italic">La arquitectura</span><br/>como oficio<br/><span style="color:var(--brass)">— no como tendencia.</span></h1>
+      <p class="lead mt-2">Domus Atelier es un estudio de arquitectura y remodelación inspirado en la tradición europea: villas italianas, residencias francesas, casas de campo refinadas. Atendemos a clientes que buscan calidad por encima de moda.</p>
+      <div class="mt-3" style="display:flex;gap:1rem;flex-wrap:wrap">
+        <a class="btn" href="/proyectos">Ver obras seleccionadas</a>
+        <a class="btn ghost" href="/contacto">Solicitar visita al atelier</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Nuestros principios</span>
+        <h2 style="margin-top:.7rem">Cuatro convicciones <span class="italic">silenciosas</span></h2>
+      </div>
+      <div class="grid grid-4">
+        {valores.map((v, i) => (
+          <div class="card">
+            <div class="eyebrow brass" style="margin-bottom:.7rem">— {String(i+1).padStart(2,'0')}</div>
+            <h3 style="font-size:1.2rem">{v.t}</h3>
+            <p style="font-size:.94rem;color:var(--body)">{v.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--cream)">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Servicios del atelier</span>
+        <h2 style="margin-top:.7rem">Tres capítulos de <span class="italic">una misma obra</span></h2>
+        <p class="lead mt-1">No vendemos servicios sueltos: cada proyecto es atendido desde la mirada completa del oficio. Estos son los lugares donde solemos comenzar.</p>
+      </div>
+      <div>
+        {capitulos.map(c => (
+          <article class="chapter">
+            <div class="chapter-no">{c.n}.</div>
+            <div>
+              <span class="eyebrow brass">Capítulo {c.n}</span>
+              <h3 style="margin-top:.5rem">{c.t}</h3>
+              <p>{c.d}</p>
+              <a href="/servicios" class="more">Leer más →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="center mt-3">
+        <a class="btn ghost" href="/servicios">Conocer todos los servicios</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start" class="phil-grid">
+        <div>
+          <span class="eyebrow">Filosofía</span>
+          <h2 style="margin-top:.7rem">Una casa <span class="italic">no se decora</span> — se compone.</h2>
+        </div>
+        <div>
+          <p class="dropcap" style="font-size:1.05rem;color:var(--botanic-deep);line-height:1.85">Nuestro trabajo comienza mucho antes del primer plano. Empieza en la conversación con el cliente, en la lectura del terreno, en la elección de la piedra que cubrirá un zócalo durante los próximos cien años. Creemos en una arquitectura que no necesita gritar para ser memorable: una que confía en las proporciones, la luz natural y los materiales que envejecen con gracia.</p>
+          <p style="font-size:1.05rem;color:var(--botanic-deep);line-height:1.85">En tiempos de prisa, hemos elegido el camino del oficio. Cada proyecto es atendido por un número reducido de obras simultáneas. Cada detalle es resuelto con la calma necesaria.</p>
+        </div>
+      </div>
+      <style>
+        @media (max-width:780px){
+          .phil-grid{grid-template-columns:1fr !important;gap:1.5rem !important}
+        }
+      </style>
+    </div>
+  </section>
+
+  <section style="background:var(--paper)">
+    <div class="wrap">
+      <div class="rule"><span>Una voz entre tantas</span></div>
+      <div class="quote">
+        <p>“Llevábamos años buscando un estudio que entendiera que una casa no es un producto. Encontramos en Domus Atelier una sensibilidad cercana al oficio que mi abuelo conocía: piedra elegida con la mano, ventanas que se abren como Dios manda. Volvería a confiarles otra obra sin dudar.”</p>
+        <div class="quote-by"><b>Sra. Beatriz V.</b> · Residencia privada · La Molina · 2025</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat"><div class="stat-num">18</div><div class="stat-label">Años de oficio</div></div>
+        <div class="stat"><div class="stat-num">64</div><div class="stat-label">Obras realizadas</div></div>
+        <div class="stat"><div class="stat-num">4</div><div class="stat-label">Países donde se formó el equipo</div></div>
+        <div class="stat"><div class="stat-num">12</div><div class="stat-label">Artesanos colaboradores</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="frame">
+        <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:2.5rem;align-items:center" class="credit-grid">
+          <div>
+            <span class="eyebrow brass">Planes de pago a crédito</span>
+            <h2 style="margin-top:.8rem">Una obra <span class="italic">de calidad</span> es una decisión paciente.</h2>
+            <p class="mt-1">Entendemos que confiar una casa o una restauración a un atelier es una inversión seria. Por eso ofrecemos modalidades de pago a tres, doce o veinticuatro meses, en términos discretos y formales.</p>
+            <a class="btn brass mt-2" href="/financiamiento">Ver planes de financiamiento</a>
+          </div>
+          <div>
+            <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.9rem">
+              <li style="display:flex;justify-content:space-between;padding-bottom:.7rem;border-bottom:1px solid var(--hairline)"><span class="italic" style="color:var(--botanic)">Plan III</span> <span>3 meses · sin intereses</span></li>
+              <li style="display:flex;justify-content:space-between;padding-bottom:.7rem;border-bottom:1px solid var(--hairline)"><span class="italic" style="color:var(--botanic)">Plan XII</span> <span>12 meses · interés cortés</span></li>
+              <li style="display:flex;justify-content:space-between"><span class="italic" style="color:var(--botanic)">Plan XXIV</span> <span>24 meses · para obras mayores</span></li>
+            </ul>
+          </div>
+        </div>
+        <style>
+          @media (max-width:780px){.credit-grid{grid-template-columns:1fr !important}}
+        </style>
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap center">
+      <span class="eyebrow">Comencemos una conversación</span>
+      <h2 style="margin-top:.8rem;max-width:24ch;margin-left:auto;margin-right:auto">Escríbanos — recibimos con <span class="italic">cita previa</span>.</h2>
+      <div class="mt-2" style="display:inline-flex;gap:1rem;flex-wrap:wrap;justify-content:center">
+        <a class="btn" href="/contacto">Agendar visita</a>
+        <a class="btn ghost" href="/proyectos">Recorrer obras</a>
+      </div>
+    </div>
+  </section>
+</Layout>

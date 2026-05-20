@@ -1,0 +1,135 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const planes = [
+  { n:'III', meses:'3 meses', sub:'Sin intereses', d:'Para proyectos de menor escala: interiorismo, mobiliario a medida, curaduría de materiales. Cuota inicial al firmar contrato, dos cuotas iguales mensuales sucesivas.', detalles:['Cuota inicial — 40 % del total', 'Dos cuotas iguales — 30 % cada una', 'Sin interés financiero', 'Garantía formal por escritura'] },
+  { n:'XII', meses:'12 meses', sub:'Interés cortés', d:'Nuestra modalidad más solicitada para remodelaciones medianas y obras de interiorismo integral. Pago mensual fijo con un interés muy moderado, claramente expresado en el contrato.', detalles:['Cuota inicial — 25 % del total', 'Once cuotas mensuales iguales', 'Interés anual cortés (consultar)', 'Aval del cónyuge o garante formal'], destacado:true },
+  { n:'XXIV', meses:'24 meses', sub:'Para obras mayores', d:'Reservado a obras nuevas, villas y restauraciones de envergadura. Permite acompañar el ritmo natural de una obra que puede durar entre 18 y 30 meses.', detalles:['Cuota inicial — 20 % del total', 'Veintitrés cuotas mensuales iguales', 'Interés anual moderado (consultar)', 'Garantía hipotecaria o aval bancario'] },
+];
+
+const requisitos = [
+  'Documento de identidad vigente del titular y cónyuge, según corresponda.',
+  'Constancia de domicilio reciente (recibo de servicio del último trimestre).',
+  'Tres últimas boletas de pago o, en caso de profesional independiente, declaración anual y movimientos bancarios de los últimos seis meses.',
+  'Carta de presentación de su entidad bancaria, opcional pero apreciada.',
+  'Para Plan XXIV — garantía hipotecaria o aval bancario formalizado.',
+  'Reunión formal en el atelier para revisión de proyecto y términos.',
+];
+
+const faqs = [
+  { q:'¿Cómo se determina el monto de cada plan?', a:'Cada presupuesto es elaborado a la medida del proyecto, contemplando honorarios profesionales, materiales, mano de obra especializada y supervisión. Sobre ese total se aplica el plan elegido.' },
+  { q:'¿Cuál es el interés del Plan XII y del Plan XXIV?', a:'Mantenemos tasas anuales muy por debajo del mercado bancario, en línea con un acuerdo de caballeros más que con un crédito financiero. Se conversan en la primera reunión y quedan establecidas por escrito en el contrato.' },
+  { q:'¿Puedo amortizar cuotas anticipadamente?', a:'Por supuesto. La amortización anticipada no tiene penalidad y reduce proporcionalmente el interés total. Suele agradecerse por escrito a fin de actualizar el cronograma.' },
+  { q:'¿Trabajan con financiamiento de mi propio banco?', a:'Sí. Si su banco le aprueba un crédito de remodelación, lo recibimos como pago directo y suspendemos nuestro propio plan, devolviendo los intereses no devengados.' },
+  { q:'¿Qué sucede ante un retraso eventual en una cuota?', a:'Preferimos siempre la conversación antes que la penalidad. Existe un margen de gracia de quince días corridos. A partir de ese plazo, el contrato contempla recargos moderados y un mecanismo de re-acomodo.' },
+  { q:'¿Se firma contrato notarial?', a:'Sí, todo plan superior a 12 cuotas se eleva a escritura pública. Es una formalidad que protege a ambas partes y que, en nuestra tradición, consideramos parte del oficio.' },
+  { q:'¿Aceptan pagos parciales en dólares o euros?', a:'Sí. Manejamos contratos en moneda local o en dólares norteamericanos. Para euros se conversa caso por caso, sobre todo en proyectos con materiales importados.' },
+];
+---
+<Layout title="Financiamiento · Domus Atelier" description="Planes de pago a crédito para arquitectura, restauración y remodelación: tres, doce y veinticuatro meses. Términos formales y discretos.">
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Planes de pago a crédito</span>
+      <h1 style="margin-top:1.2rem;max-width:22ch">Una obra de calidad es una <span class="italic">decisión paciente</span>.</h1>
+      <p class="lead mt-2">Entendemos que confiar un hogar —o una restauración— a un atelier serio es una inversión meditada. Por eso ofrecemos modalidades de pago discretas, formales y razonables, pensadas para acompañar el ritmo natural de una obra bien hecha.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Tres modalidades</span>
+        <h2 style="margin-top:.7rem">Cada proyecto encuentra <span class="italic">su tiempo</span>.</h2>
+      </div>
+      <div class="grid grid-3">
+        {planes.map(p => (
+          <div class="card" style={p.destacado ? 'border-color:var(--brass);background:linear-gradient(180deg,var(--paper),var(--ivory))' : ''}>
+            {p.destacado && <span class="pill brass" style="position:absolute;top:-12px;left:2rem;background:var(--paper)">Más solicitado</span>}
+            <span class="eyebrow brass" style="display:block">Plan</span>
+            <div style="font-family:'DM Serif Text',serif;font-style:italic;font-size:3.4rem;color:var(--botanic);line-height:1;margin:.4rem 0">{p.n}</div>
+            <div style="font-family:'DM Serif Text',serif;font-size:1.3rem;color:var(--ink)">{p.meses}</div>
+            <div class="eyebrow" style="display:block;margin-top:.3rem;color:var(--brass)">{p.sub}</div>
+            <p style="margin-top:1.2rem;color:var(--body);font-size:.95rem">{p.d}</p>
+            <ul style="list-style:none;padding:0;margin:1.5rem 0 0;display:flex;flex-direction:column;gap:.7rem">
+              {p.detalles.map(d => (
+                <li style="display:flex;gap:.7rem;align-items:flex-start;font-size:.92rem;padding-top:.7rem;border-top:1px solid var(--hairline)">
+                  <span style="color:var(--brass);font-family:'DM Serif Text',serif;font-style:italic">—</span>
+                  <span>{d}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--paper)">
+    <div class="wrap">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start" class="req-grid">
+        <div>
+          <span class="eyebrow">Requisitos formales</span>
+          <h2 style="margin-top:.7rem">Documentación para <span class="italic">abrir un plan</span>.</h2>
+          <p>Solicitamos lo estrictamente necesario para formalizar el acuerdo con seriedad. Toda la documentación recibida es tratada con confidencialidad y archivada bajo custodia del atelier.</p>
+        </div>
+        <ol style="padding:0;margin:0;list-style:none;display:flex;flex-direction:column;gap:1rem">
+          {requisitos.map((r,i) => (
+            <li style="display:flex;gap:1.2rem;align-items:flex-start;padding-bottom:1rem;border-bottom:1px solid var(--hairline)">
+              <span class="italic" style="color:var(--brass);font-size:1.4rem;line-height:1">— {String(i+1).padStart(2,'0')}</span>
+              <span style="font-size:.96rem">{r}</span>
+            </li>
+          ))}
+        </ol>
+        <style>@media (max-width:780px){.req-grid{grid-template-columns:1fr !important}}</style>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Comparativa</span>
+        <h2 style="margin-top:.7rem">Los planes <span class="italic">en una vista</span>.</h2>
+      </div>
+      <div style="overflow-x:auto;border:1px solid var(--hairline)">
+        <table>
+          <thead>
+            <tr>
+              <th>Aspecto</th><th>Plan III</th><th>Plan XII</th><th>Plan XXIV</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><b>Duración</b></td><td>3 meses</td><td>12 meses</td><td>24 meses</td></tr>
+            <tr><td><b>Cuota inicial</b></td><td>40 %</td><td>25 %</td><td>20 %</td></tr>
+            <tr><td><b>Interés</b></td><td>Sin interés</td><td>Cortés moderado</td><td>Anual moderado</td></tr>
+            <tr><td><b>Recomendado para</b></td><td>Interiorismo, mobiliario</td><td>Remodelación mediana</td><td>Obra nueva, restauración</td></tr>
+            <tr><td><b>Garantía</b></td><td>Contrato privado</td><td>Aval o garante</td><td>Hipoteca o aval bancario</td></tr>
+            <tr><td><b>Amortización anticipada</b></td><td>Sin penalidad</td><td>Sin penalidad</td><td>Sin penalidad</td></tr>
+            <tr><td><b>Formalización</b></td><td>Contrato privado</td><td>Contrato privado</td><td>Escritura pública</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--cream)">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Preguntas frecuentes</span>
+        <h2 style="margin-top:.7rem">Dudas honestas, <span class="italic">respuestas francas</span>.</h2>
+      </div>
+      <div style="max-width:820px">
+        {faqs.map(f => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+      <div class="center mt-3">
+        <p class="italic" style="color:var(--botanic);font-size:1.1rem">¿Su pregunta no aparece? La respondemos en persona, en el atelier.</p>
+        <a class="btn brass mt-1" href="/contacto">Solicitar una conversación</a>
+      </div>
+    </div>
+  </section>
+</Layout>
